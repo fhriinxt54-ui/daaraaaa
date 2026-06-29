@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>💞 Untuk Dara 💞</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:radial-gradient(circle,#2a0a3a,#0b0010);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== FALLING HEARTS ===== */
+.heart{
+    position:fixed;
+    top:-10%;
+    font-size:20px;
+    animation:fall linear infinite;
+    opacity:0.7;
+    z-index:0;
+}
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ===== CARD ===== */
+.card{
+    position:relative;
+    z-index:10;
+    max-width:420px;
+    margin:100px auto;
+    background:rgba(255,255,255,0.08);
+    padding:25px;
+    border-radius:20px;
+    text-align:center;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 25px rgba(255,0,120,0.2);
+}
+
+/* BUTTON */
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#ff2e88;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+/* ===== LETTER (FIX UTAMA) ===== */
+#letter{
+    display:none;
+    margin-top:20px;
+    line-height:1.8;
+    color:white;
+    position:relative;
+    z-index:999;
+    animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* MUSIC */
+.music{
+    margin-top:15px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+/* BURST */
+.burst{
+    position:fixed;
+    font-size:22px;
+    animation:burst 1s forwards;
+    z-index:9999;
+}
+
+@keyframes burst{
+    to{
+        transform:translate(var(--x),var(--y)) scale(0);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💞 Untuk Dara 💞</h2>
+
+    <button onclick="openLetter()">Buka Surat 💌</button>
+
+    <!-- FIX: letter tidak akan hilang lagi -->
+    
+<div id="letter">
+    <p>
+        hyy darraa✨<br><br>
+        Untuk Dara dari Pahri 💞<br><br>
+        Maapp ya dara sering ngomong kasar ke kamu, dan kamu di sana lagi sakit ya?<br>
+        Jangan lupa mam yaa dan jangan lupa minum obat, jangan begadang, sering istirahat.<br>
+        Jangan pernah lupain aku ya💞<br><br>
+        A-aku belum pantas untuk kamu, aku berharap kamu bisa menjalin hubungan bersama Iyan atau Fuher,<br>
+        supaya hidup kamu ga kesepian, dan jangan drama atau berantem ya<br><br>
+        Cuman itu ajah yang aku sampaikan<br><br>
+        Papayyy✨💞
+    </p>
+
+    <div class="music">🎵 Musik sedang diputar...</div>
+</div>
+
+    </div>
+</div>
+
+<!-- AUDIO LOCAL (GITHUB SAFE) -->
+<audio id="audio" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// ===== AUDIO =====
+const audio = document.getElementById("audio");
+
+// ===== OPEN LETTER =====
+function openLetter(){
+
+    const letter = document.getElementById("letter");
+    letter.style.display = "block"; // FIX UTAMA
+
+    // PLAY MUSIC
+    audio.volume = 0;
+    audio.play().then(()=>{
+
+        let v = 0;
+        const fade = setInterval(()=>{
+            v += 0.05;
+            audio.volume = Math.min(v,1);
+            if(v >= 1) clearInterval(fade);
+        },100);
+
+    }).catch(()=>{
+        alert("Klik sekali lagi untuk memutar musik");
+    });
+
+    burst();
+}
+
+// ===== FALLING HEARTS =====
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(h);
+}
+
+// ===== BURST EFFECT =====
+function burst(){
+    for(let i=0;i<25;i++){
+        let b=document.createElement("div");
+        b.className="burst";
+        b.innerHTML="💞";
+
+        let angle=Math.random()*360;
+        let dist=100+Math.random()*200;
+
+        b.style.setProperty("--x",Math.cos(angle)+" * "+dist+"px");
+        b.style.setProperty("--y",Math.sin(angle)+" * "+dist+"px");
+
+        b.style.left="50%";
+        b.style.top="50%";
+
+        document.body.appendChild(b);
+
+        setTimeout(()=>b.remove(),1000);
+    }
+}
+
+</script>
+
+</body>
+</html>
